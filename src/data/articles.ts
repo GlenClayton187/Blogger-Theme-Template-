@@ -11,12 +11,12 @@ export const ARTICLES: Article[] = [
     readTime: '7 min read',
     category: 'Essays',
     coverImage: '/src/assets/images/hero_editorial_minimal_1794254123000.jpg',
-    coverCaption: 'Fig. 1 — Natural shadows on board-formed concrete and warm white oak. Photography by Julian Vance.',
+    coverCaption: 'Fig. 1 — Natural shadows on board-formed concrete and warm white oak. Photography by Glen-Clayton Johnson.',
     author: {
-      name: 'Julian Vance',
-      role: 'Principal Typographer & Essayist',
-      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=240&q=80',
-      bio: 'Writing on digital minimalism, architectural editorial design, and human-paced software.'
+      name: 'Glen-Clayton Johnson',
+      role: 'Owner, Author & Editorial Designer',
+      avatar: '',
+      bio: 'Creator, owner, and principal author of Kallos. Writing on digital minimalism, architectural editorial design, and human-paced software.'
     },
     featuredTier: 'lead',
     tags: ['Architecture', 'Minimalism', 'Typography', 'Slow Tech'],
@@ -98,10 +98,10 @@ export const ARTICLES: Article[] = [
     coverImage: '/src/assets/images/article_typography_craft_1794254124592.jpg',
     coverCaption: 'Fig. 2 — Hand-cast lead type blocks arranged for letterpress proofing on unbleached cotton rag.',
     author: {
-      name: 'Elena Rostova',
-      role: 'Editorial Director & Font Historian',
-      avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=240&q=80',
-      bio: 'Specialist in Renaissance book typography and contemporary screen legibility.'
+      name: 'Glen-Clayton Johnson',
+      role: 'Owner, Author & Editorial Designer',
+      avatar: '',
+      bio: 'Creator, owner, and principal author of Kallos. Exploring Renaissance book typography and contemporary screen legibility.'
     },
     featuredTier: 'secondary',
     tags: ['Typography', 'Editorial', 'History', 'Graphic Design'],
@@ -149,10 +149,10 @@ export const ARTICLES: Article[] = [
     coverImage: '/src/assets/images/article_code_aesthetics_1794254125222.jpg',
     coverCaption: 'Fig. 3 — The quiet evening workstation: pen, notebook, warm tungsten illumination, and clean code.',
     author: {
-      name: 'Marcus Chen',
-      role: 'Staff Systems Architect',
-      avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=240&q=80',
-      bio: 'Writing compilers, database internals, and ruminations on developer aesthetics.'
+      name: 'Glen-Clayton Johnson',
+      role: 'Owner, Author & Systems Architect',
+      avatar: '',
+      bio: 'Creator, owner, and principal author of Kallos. Writing compilers, database internals, and ruminations on software aesthetics.'
     },
     featuredTier: 'secondary',
     tags: ['Engineering', 'Literate Programming', 'Craft', 'Code'],
@@ -200,10 +200,10 @@ export function renderTypographicProse(text: string): string {
     coverImage: '/src/assets/images/article_digital_garden_1794254125220.jpg',
     coverCaption: 'Fig. 4 — Dry landscape garden (Karesansui) in Kyoto: stones, moss, and raked gravel as an emblem of enduring contemplation.',
     author: {
-      name: 'Julian Vance',
-      role: 'Principal Typographer & Essayist',
-      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=240&q=80',
-      bio: 'Writing on digital minimalism, architectural editorial design, and human-paced software.'
+      name: 'Glen-Clayton Johnson',
+      role: 'Owner, Author & Editorial Designer',
+      avatar: '',
+      bio: 'Creator, owner, and principal author of Kallos. Writing on digital minimalism, architectural editorial design, and human-paced software.'
     },
     featuredTier: 'standard',
     tags: ['Digital Garden', 'Knowledge', 'Slow Web', 'Essays'],
@@ -227,10 +227,10 @@ export function renderTypographicProse(text: string): string {
     readTime: '3 min read',
     category: 'Engineering',
     author: {
-      name: 'Marcus Chen',
-      role: 'Staff Systems Architect',
-      avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=240&q=80',
-      bio: 'Writing compilers, database internals, and ruminations on developer aesthetics.'
+      name: 'Glen-Clayton Johnson',
+      role: 'Owner, Author & Systems Architect',
+      avatar: '',
+      bio: 'Creator, owner, and principal author of Kallos. Writing compilers, database internals, and ruminations on software aesthetics.'
     },
     featuredTier: 'standard',
     tags: ['Privacy', 'Web Performance', 'Minimalism'],
@@ -254,10 +254,10 @@ export function renderTypographicProse(text: string): string {
     readTime: '8 min read',
     category: 'Philosophy',
     author: {
-      name: 'Elena Rostova',
-      role: 'Editorial Director & Font Historian',
-      avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=240&q=80',
-      bio: 'Specialist in Renaissance book typography and contemporary screen legibility.'
+      name: 'Glen-Clayton Johnson',
+      role: 'Owner, Author & Editorial Designer',
+      avatar: '',
+      bio: 'Creator, owner, and principal author of Kallos. Exploring Renaissance book typography and contemporary screen legibility.'
     },
     featuredTier: 'standard',
     tags: ['Philosophy', 'Books', 'Solitude', 'Design'],

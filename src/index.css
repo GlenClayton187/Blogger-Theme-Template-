@@ -20,6 +20,20 @@ html {
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+body {
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  touch-action: manipulation;
 }
 
 /* Warm Sepia / Editorial Paper Mode */
@@ -46,12 +60,34 @@ html.oled body {
 .drop-cap::first-letter {
   float: left;
   font-family: var(--font-serif);
-  font-size: 3.75rem;
+  font-size: 3rem;
   line-height: 0.85;
   font-weight: 500;
-  margin-right: 0.65rem;
-  margin-top: 0.25rem;
+  margin-right: 0.55rem;
+  margin-top: 0.2rem;
   color: currentColor;
+}
+
+@media (min-width: 640px) {
+  .drop-cap::first-letter {
+    font-size: 3.75rem;
+    margin-right: 0.65rem;
+    margin-top: 0.25rem;
+  }
+}
+
+/* Accessibility: honor reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* Print simulation */

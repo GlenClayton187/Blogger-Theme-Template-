@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Search, X, BookOpen, Sun, Moon, ArrowRight, Sliders, PenTool } from 'lucide-react';
-import { Article } from '../types';
+import { Search, X, BookOpen, Sun, Moon, ArrowRight, Sliders, PenTool, Film, Globe, Mail, Sparkles, Download } from 'lucide-react';
+import { Article, NavTab } from '../types';
 import { useTheme } from '../context/ThemeContext';
 import { calculateReadingMetrics } from '../utils/readingTime';
 
@@ -9,8 +9,11 @@ interface CommandPaletteProps {
   onClose: () => void;
   articles: Article[];
   onSelectArticle: (article: Article) => void;
-  onSelectTab: (tab: 'feed' | 'archive' | 'craft' | 'about' | 'playground') => void;
+  onSelectTab: (tab: NavTab) => void;
   onOpenThemeStudio: () => void;
+  onOpenNewsletter: () => void;
+  onOpenAssistant: () => void;
+  onOpenTemplateExport: () => void;
 }
 
 export const CommandPalette: React.FC<CommandPaletteProps> = ({
@@ -20,6 +23,9 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   onSelectArticle,
   onSelectTab,
   onOpenThemeStudio,
+  onOpenNewsletter,
+  onOpenAssistant,
+  onOpenTemplateExport,
 }) => {
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -63,6 +69,56 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   });
 
   const commands = [
+    {
+      id: 'cmd-download-html',
+      label: 'Download HTML Blog Template (.html & .zip)',
+      category: 'Export',
+      icon: Download,
+      action: () => {
+        onClose();
+        onOpenTemplateExport();
+      },
+    },
+    {
+      id: 'cmd-gemini',
+      label: 'Ask Gemini AI Assistant',
+      category: 'Assistant',
+      icon: Sparkles,
+      action: () => {
+        onClose();
+        onOpenAssistant();
+      },
+    },
+    {
+      id: 'cmd-newsletter',
+      label: 'Subscribe to Glen-Clayton Johnson’s Newsletter',
+      category: 'Dispatch',
+      icon: Mail,
+      action: () => {
+        onClose();
+        onOpenNewsletter();
+      },
+    },
+    {
+      id: 'cmd-video',
+      label: 'Open Video Mode Screening Room',
+      category: 'Views',
+      icon: Film,
+      action: () => {
+        onSelectTab('video');
+        onClose();
+      },
+    },
+    {
+      id: 'cmd-analytics',
+      label: 'Open Search Console & GA4 Competitive Studio',
+      category: 'SEO & Analytics',
+      icon: Globe,
+      action: () => {
+        onSelectTab('analytics');
+        onClose();
+      },
+    },
     {
       id: 'cmd-light',
       label: 'Switch to Alabaster Light theme',
@@ -140,15 +196,15 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 sm:px-6 bg-black/60 backdrop-blur-sm">
-      <div className="w-full max-w-xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-xl shadow-2xl overflow-hidden flex flex-col font-sans">
+    <div className="fixed inset-0 z-50 flex items-start justify-center pt-10 sm:pt-20 px-3 sm:px-6 bg-black/60 backdrop-blur-sm">
+      <div className="w-full max-w-xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-xl shadow-2xl overflow-hidden flex flex-col font-sans max-h-[85dvh]">
         {/* Search Input Bar */}
-        <div className="flex items-center px-4 py-3.5 border-b border-stone-200 dark:border-stone-800 gap-3">
+        <div className="flex items-center px-4 py-3 border-b border-stone-200 dark:border-stone-800 gap-3">
           <Search className="w-4 h-4 text-stone-400 shrink-0" />
           <input
             ref={inputRef}
             type="text"
-            placeholder="Search essays, topics, or type a theme command..."
+            placeholder="Search essays, topics, or type a command..."
             value={query}
             onChange={(e) => {
               setQuery(e.target.value);
@@ -166,18 +222,19 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                 handleSelect(allItems[selectedIndex]);
               }
             }}
-            className="w-full text-sm bg-transparent text-stone-900 dark:text-stone-100 placeholder-stone-400 focus:outline-none"
+            className="w-full text-base sm:text-sm bg-transparent text-stone-900 dark:text-stone-100 placeholder-stone-400 focus:outline-none"
           />
           <button
             onClick={onClose}
-            className="text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 p-1 rounded"
+            aria-label="Close search palette"
+            className="min-h-[38px] min-w-[38px] flex items-center justify-center text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 p-1 rounded"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Results List */}
-        <div className="max-h-80 overflow-y-auto p-2 divide-y divide-stone-100 dark:divide-stone-800/50">
+        <div className="max-h-[60dvh] sm:max-h-80 overflow-y-auto p-2 divide-y divide-stone-100 dark:divide-stone-800/50">
           {filteredArticles.length > 0 && (
             <div className="py-1">
               <span className="px-3 py-1 text-[11px] uppercase tracking-wider font-semibold text-stone-400 dark:text-stone-500 block">
@@ -193,14 +250,14 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                       onClose();
                     }}
                     onMouseEnter={() => setSelectedIndex(idx)}
-                    className={`w-full px-3 py-2 text-left rounded-lg transition-colors flex items-center justify-between text-xs ${
+                    className={`w-full min-h-[44px] px-3 py-2 text-left rounded-lg transition-colors flex items-center justify-between gap-2 text-xs ${
                       isSelected
                         ? 'bg-stone-100 dark:bg-stone-800 text-stone-900 dark:text-stone-100'
                         : 'text-stone-700 dark:text-stone-300 hover:bg-stone-50 dark:hover:bg-stone-800/50'
                     }`}
                   >
-                    <div>
-                      <span className="font-serif font-medium text-sm block">
+                    <div className="min-w-0">
+                      <span className="font-serif font-medium text-sm block truncate">
                         {art.title}
                       </span>
                       <span className="text-[11px] text-stone-400">
@@ -228,15 +285,15 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                     key={cmd.id}
                     onClick={() => cmd.action()}
                     onMouseEnter={() => setSelectedIndex(overallIdx)}
-                    className={`w-full px-3 py-2 text-left rounded-lg transition-colors flex items-center gap-3 text-xs ${
+                    className={`w-full min-h-[44px] px-3 py-2 text-left rounded-lg transition-colors flex items-center gap-3 text-xs ${
                       isSelected
                         ? 'bg-stone-100 dark:bg-stone-800 text-stone-900 dark:text-stone-100'
                         : 'text-stone-700 dark:text-stone-300 hover:bg-stone-50 dark:hover:bg-stone-800/50'
                     }`}
                   >
-                    <Icon className="w-4 h-4 text-stone-500" />
+                    <Icon className="w-4 h-4 text-stone-500 shrink-0" />
                     <span className="flex-1 font-medium">{cmd.label}</span>
-                    <span className="text-[10px] text-stone-400 uppercase tracking-wider">
+                    <span className="text-[10px] text-stone-400 uppercase tracking-wider shrink-0">
                       {cmd.category}
                     </span>
                   </button>

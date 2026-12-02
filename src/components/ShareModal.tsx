@@ -69,16 +69,16 @@ export const ShareModal: React.FC<ShareModalProps> = ({
     const mailtoUrl = `mailto:?subject=${encodeURIComponent(
       article.title
     )}&body=${encodeURIComponent(
-      `I thought you would appreciate this essay on Kallos:\n\n"${article.title}"\n${article.subtitle}\n\nRead here: ${currentUrl}`
+      `I thought you would appreciate this essay by ${article.author.name} on Kallos:\n\n"${article.title}"\n${article.subtitle}\n\nRead here: ${currentUrl}`
     )}`;
     window.location.href = mailtoUrl;
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-xs">
-      <div className="w-full max-w-md bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-xl shadow-2xl overflow-hidden flex flex-col font-sans">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/60 backdrop-blur-xs">
+      <div className="w-full max-w-md bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-xl shadow-2xl overflow-hidden flex flex-col font-sans max-h-[92dvh]">
         {/* Modal Header */}
-        <div className="px-6 py-4 border-b border-stone-200 dark:border-stone-800 flex items-center justify-between">
+        <div className="px-4 sm:px-6 py-3.5 sm:py-4 border-b border-stone-200 dark:border-stone-800 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Share2 className="w-4 h-4 text-stone-700 dark:text-stone-300" />
             <h2 className="text-sm font-serif font-bold text-stone-900 dark:text-stone-100">
@@ -87,14 +87,15 @@ export const ShareModal: React.FC<ShareModalProps> = ({
           </div>
           <button
             onClick={onClose}
-            className="p-1 text-stone-400 hover:text-stone-900 dark:hover:text-stone-100 rounded transition-colors"
+            aria-label="Close share dialog"
+            className="min-h-[38px] min-w-[38px] flex items-center justify-center p-1 text-stone-400 hover:text-stone-900 dark:hover:text-stone-100 rounded transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Modal Body */}
-        <div className="p-6 space-y-6">
+        <div className="p-4 sm:p-6 overflow-y-auto space-y-5 sm:space-y-6">
           {/* Article Preview Card */}
           <div className="p-3.5 rounded-lg bg-stone-50 dark:bg-stone-950/60 border border-stone-200/80 dark:border-stone-800/80 space-y-1">
             <span className="text-[11px] font-mono text-stone-400 uppercase tracking-wider block">
@@ -118,11 +119,11 @@ export const ShareModal: React.FC<ShareModalProps> = ({
                 type="text"
                 readOnly
                 value={currentUrl}
-                className="flex-1 text-xs px-3 py-2 rounded-lg border border-stone-200 dark:border-stone-800 bg-stone-100/50 dark:bg-stone-950 font-mono text-stone-700 dark:text-stone-300 focus:outline-none"
+                className="flex-1 min-w-0 text-base sm:text-xs px-3 py-2 rounded-lg border border-stone-200 dark:border-stone-800 bg-stone-100/50 dark:bg-stone-950 font-mono text-stone-700 dark:text-stone-300 focus:outline-none"
               />
               <button
                 onClick={handleCopyLink}
-                className="flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-white bg-stone-900 dark:bg-stone-100 dark:text-stone-900 rounded-lg hover:opacity-90 transition-opacity shrink-0"
+                className="min-h-[40px] flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-white bg-stone-900 dark:bg-stone-100 dark:text-stone-900 rounded-lg hover:opacity-90 transition-opacity shrink-0"
               >
                 {copiedLink ? <Check className="w-3.5 h-3.5 text-emerald-400 dark:text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
                 <span>{copiedLink ? 'Copied' : 'Copy'}</span>
@@ -135,11 +136,11 @@ export const ShareModal: React.FC<ShareModalProps> = ({
             <label className="text-[11px] uppercase tracking-wider font-semibold text-stone-500 dark:text-stone-400 block">
               Share to Readers & Networks
             </label>
-            <div className="grid grid-cols-2 gap-2 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
               {typeof navigator !== 'undefined' && 'share' in navigator && (
                 <button
                   onClick={handleNativeShare}
-                  className="col-span-2 p-2.5 rounded-lg border border-stone-200 dark:border-stone-800 hover:bg-stone-100 dark:hover:bg-stone-800 flex items-center justify-center gap-2 font-medium text-stone-900 dark:text-stone-100 transition-colors"
+                  className="sm:col-span-2 min-h-[42px] p-2.5 rounded-lg border border-stone-200 dark:border-stone-800 hover:bg-stone-100 dark:hover:bg-stone-800 flex items-center justify-center gap-2 font-medium text-stone-900 dark:text-stone-100 transition-colors"
                 >
                   <Share2 className="w-3.5 h-3.5" />
                   <span>Native Device Share Sheet</span>
@@ -148,7 +149,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({
 
               <button
                 onClick={shareToTwitter}
-                className="p-2.5 rounded-lg border border-stone-200 dark:border-stone-800 hover:bg-stone-100 dark:hover:bg-stone-800 flex items-center gap-2 text-stone-800 dark:text-stone-200 transition-colors"
+                className="min-h-[42px] p-2.5 rounded-lg border border-stone-200 dark:border-stone-800 hover:bg-stone-100 dark:hover:bg-stone-800 flex items-center gap-2 text-stone-800 dark:text-stone-200 transition-colors"
               >
                 <Twitter className="w-3.5 h-3.5 text-sky-500" />
                 <span>Share on X</span>
@@ -156,7 +157,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({
 
               <button
                 onClick={shareToLinkedIn}
-                className="p-2.5 rounded-lg border border-stone-200 dark:border-stone-800 hover:bg-stone-100 dark:hover:bg-stone-800 flex items-center gap-2 text-stone-800 dark:text-stone-200 transition-colors"
+                className="min-h-[42px] p-2.5 rounded-lg border border-stone-200 dark:border-stone-800 hover:bg-stone-100 dark:hover:bg-stone-800 flex items-center gap-2 text-stone-800 dark:text-stone-200 transition-colors"
               >
                 <Linkedin className="w-3.5 h-3.5 text-blue-600" />
                 <span>LinkedIn</span>
@@ -164,7 +165,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({
 
               <button
                 onClick={shareViaEmail}
-                className="p-2.5 rounded-lg border border-stone-200 dark:border-stone-800 hover:bg-stone-100 dark:hover:bg-stone-800 flex items-center gap-2 text-stone-800 dark:text-stone-200 transition-colors"
+                className="min-h-[42px] p-2.5 rounded-lg border border-stone-200 dark:border-stone-800 hover:bg-stone-100 dark:hover:bg-stone-800 flex items-center gap-2 text-stone-800 dark:text-stone-200 transition-colors"
               >
                 <Mail className="w-3.5 h-3.5 text-stone-500" />
                 <span>Send via Email</span>
@@ -172,7 +173,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({
 
               <button
                 onClick={handleCopyCitation}
-                className="p-2.5 rounded-lg border border-stone-200 dark:border-stone-800 hover:bg-stone-100 dark:hover:bg-stone-800 flex items-center gap-2 text-stone-800 dark:text-stone-200 transition-colors"
+                className="min-h-[42px] p-2.5 rounded-lg border border-stone-200 dark:border-stone-800 hover:bg-stone-100 dark:hover:bg-stone-800 flex items-center gap-2 text-stone-800 dark:text-stone-200 transition-colors"
                 title="Copy academic / MLA citation"
               >
                 {copiedCitation ? (
@@ -187,11 +188,11 @@ export const ShareModal: React.FC<ShareModalProps> = ({
         </div>
 
         {/* Modal Footer */}
-        <div className="px-6 py-3 border-t border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-950/50 flex items-center justify-between text-xs text-stone-400">
+        <div className="px-4 sm:px-6 py-3 border-t border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-950/50 flex items-center justify-between text-xs text-stone-400">
           <span>Zero tracking scripts appended to links</span>
           <button
             onClick={onClose}
-            className="text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-stone-100"
+            className="min-h-[36px] px-2 text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-stone-100"
           >
             Close
           </button>

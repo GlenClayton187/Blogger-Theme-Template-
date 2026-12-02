@@ -1,20 +1,31 @@
 import React from 'react';
-import { Feather, Shield, Zap, Sparkles, BookOpen, Layers } from 'lucide-react';
+import { Bell, Check } from 'lucide-react';
+import { SocialLinks } from './SocialLinks';
 
-export const AboutView: React.FC = () => {
+interface AboutViewProps {
+  isSubscribed: boolean;
+  onOpenNewsletter: () => void;
+  onOpenPrivacy?: (tab?: 'privacy' | 'terms' | 'contact') => void;
+}
+
+export const AboutView: React.FC<AboutViewProps> = ({
+  isSubscribed,
+  onOpenNewsletter,
+  onOpenPrivacy,
+}) => {
   return (
-    <div className="w-full py-12">
-      <div className="max-w-3xl mx-auto px-6 space-y-12">
+    <div className="w-full py-8 sm:py-12">
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 space-y-10 sm:space-y-12">
         {/* Header */}
-        <header className="space-y-4 pb-8 border-b border-stone-200 dark:border-stone-800">
+        <header className="space-y-4 pb-6 sm:pb-8 border-b border-stone-200 dark:border-stone-800">
           <span className="text-xs uppercase tracking-widest font-sans font-semibold text-stone-400 dark:text-stone-500">
-            Colophon & Manifesto
+            Colophon & Ownership
           </span>
-          <h1 className="text-4xl sm:text-5xl font-serif font-bold text-stone-900 dark:text-stone-50 tracking-tight">
+          <h1 className="text-3xl sm:text-5xl font-serif font-bold text-stone-900 dark:text-stone-50 tracking-tight" style={{ textWrap: 'balance' }}>
             The Kallos Design Constitution
           </h1>
           <p className="text-lg text-stone-600 dark:text-stone-300 font-serif italic leading-relaxed">
-            A defense of quiet spaces, typographic proportion, and the unhurried craft of digital reading.
+            Created, owned, and published by Glen-Clayton Johnson — a defense of quiet spaces, typographic proportion, and the unhurried craft of digital reading.
           </p>
         </header>
 
@@ -91,26 +102,68 @@ export const AboutView: React.FC = () => {
             <h2 className="text-xl font-serif font-semibold text-stone-900 dark:text-stone-100">
               04. Typographic Pedigree
             </h2>
-            <ul className="space-y-2 text-xs">
-              <li className="flex items-start gap-2">
-                <span className="font-semibold text-stone-900 dark:text-stone-100 w-28 shrink-0">Newsreader:</span>
+            <ul className="space-y-3 text-xs">
+              <li className="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-2">
+                <span className="font-semibold text-stone-900 dark:text-stone-100 sm:w-32 shrink-0">Newsreader:</span>
                 <span className="text-stone-600 dark:text-stone-400">
                   Designed by Production Type. An optical-size serif tailored specifically for continuous prose on modern screens.
                 </span>
               </li>
-              <li className="flex items-start gap-2">
-                <span className="font-semibold text-stone-900 dark:text-stone-100 w-28 shrink-0">Plus Jakarta Sans:</span>
+              <li className="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-2">
+                <span className="font-semibold text-stone-900 dark:text-stone-100 sm:w-32 shrink-0">Plus Jakarta Sans:</span>
                 <span className="text-stone-600 dark:text-stone-400">
                   Designed by Tokotype. A geometric neo-grotesque with clean apertures and effortless scannability.
                 </span>
               </li>
-              <li className="flex items-start gap-2">
-                <span className="font-semibold text-stone-900 dark:text-stone-100 w-28 shrink-0">JetBrains Mono:</span>
+              <li className="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-2">
+                <span className="font-semibold text-stone-900 dark:text-stone-100 sm:w-32 shrink-0">JetBrains Mono:</span>
                 <span className="text-stone-600 dark:text-stone-400">
                   A monospaced typeface crafted for code comprehension with distinct symbol disambiguation.
                 </span>
               </li>
             </ul>
+          </section>
+
+          <section className="space-y-3 pt-4 border-t border-stone-200 dark:border-stone-800">
+            <h2 className="text-xl font-serif font-semibold text-stone-900 dark:text-stone-100">
+              05. Ownership, Authorship & Rights
+            </h2>
+            <p>
+              Kallos Journal, its editorial essays, visual photography, Video Mode productions, and typography system are created, owned, and published by <span className="font-semibold text-stone-900 dark:text-stone-100">Glen-Clayton Johnson</span>.
+            </p>
+            <p className="text-xs text-stone-500 dark:text-stone-400">
+              © 2026 Glen-Clayton Johnson. All rights reserved.{' '}
+              {onOpenPrivacy && (
+                <>
+                  ·{' '}
+                  <button
+                    type="button"
+                    onClick={() => onOpenPrivacy('privacy')}
+                    className="underline underline-offset-4 hover:text-stone-900 dark:hover:text-stone-100"
+                  >
+                    Privacy &amp; AdSense Disclosure
+                  </button>{' '}
+                  ·{' '}
+                  <button
+                    type="button"
+                    onClick={() => onOpenPrivacy('contact')}
+                    className="underline underline-offset-4 hover:text-stone-900 dark:hover:text-stone-100"
+                  >
+                    Contact Publisher
+                  </button>
+                </>
+              )}
+            </p>
+            <div className="pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <SocialLinks size="sm" />
+              <button
+                onClick={onOpenNewsletter}
+                className="min-h-[40px] inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-stone-900 dark:bg-stone-100 dark:text-stone-900 rounded-lg hover:opacity-90 transition-opacity whitespace-nowrap shrink-0"
+              >
+                {isSubscribed ? <Check className="w-3.5 h-3.5" /> : <Bell className="w-3.5 h-3.5" />}
+                <span>{isSubscribed ? 'Subscribed to Newsletter' : 'Subscribe to Newsletter'}</span>
+              </button>
+            </div>
           </section>
         </div>
       </div>

@@ -25,10 +25,10 @@ export const ArchiveView: React.FC<ArchiveViewProps> = ({ articles, onSelectArti
   });
 
   return (
-    <div className="w-full py-10">
-      <div className="max-w-4xl mx-auto px-6 space-y-10">
+    <div className="w-full py-6 sm:py-10">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-8 sm:space-y-10">
         {/* Archive Header */}
-        <div className="space-y-3 pb-8 border-b border-stone-200 dark:border-stone-800">
+        <div className="space-y-3 pb-6 sm:pb-8 border-b border-stone-200 dark:border-stone-800">
           <span className="text-xs uppercase tracking-widest font-sans font-semibold text-stone-400 dark:text-stone-500">
             Chronological Index
           </span>
@@ -36,7 +36,7 @@ export const ArchiveView: React.FC<ArchiveViewProps> = ({ articles, onSelectArti
             The Complete Archive
           </h1>
           <p className="text-sm text-stone-600 dark:text-stone-400 font-sans leading-relaxed max-w-xl">
-            A permanent record of essays, engineering notes, and design reflections published since autumn 2026.
+            A permanent record of essays, engineering notes, and design reflections written and owned by Glen-Clayton Johnson since autumn 2026.
           </p>
         </div>
 
@@ -48,7 +48,7 @@ export const ArchiveView: React.FC<ArchiveViewProps> = ({ articles, onSelectArti
               <button
                 key={cat}
                 onClick={() => setFilterCategory(cat)}
-                className={`px-3 py-1.5 rounded-md font-medium whitespace-nowrap transition-colors ${
+                className={`min-h-[36px] px-3 py-1.5 rounded-md font-medium whitespace-nowrap transition-colors ${
                   filterCategory === cat
                     ? 'bg-white dark:bg-stone-800 text-stone-950 dark:text-stone-50 shadow-xs'
                     : 'text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-200'
@@ -67,7 +67,7 @@ export const ArchiveView: React.FC<ArchiveViewProps> = ({ articles, onSelectArti
               placeholder="Filter by title or tag..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full sm:w-64 pl-8 pr-3 py-2 border border-stone-200 dark:border-stone-800 rounded-lg bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-1 focus:ring-stone-400 text-xs"
+              className="w-full sm:w-64 pl-8 pr-3 py-2 border border-stone-200 dark:border-stone-800 rounded-lg bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-1 focus:ring-stone-400 text-base sm:text-xs"
             />
           </div>
         </div>

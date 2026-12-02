@@ -1,14 +1,19 @@
 import React, { useState } from 'react';
-import { X, Check, Copy, Code, Sparkles, BookOpen, Sun, Moon, Type } from 'lucide-react';
+import { X, Check, Copy, Sparkles, BookOpen, Sun, Moon, Download } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import { ColorMode, BodyFont, FontSize, ColumnWidth, LineHeight } from '../types';
 
 interface ThemeStudioModalProps {
   isOpen: boolean;
   onClose: () => void;
+  onOpenTemplateExport?: () => void;
 }
 
-export const ThemeStudioModal: React.FC<ThemeStudioModalProps> = ({ isOpen, onClose }) => {
+export const ThemeStudioModal: React.FC<ThemeStudioModalProps> = ({
+  isOpen,
+  onClose,
+  onOpenTemplateExport,
+}) => {
   const {
     config,
     setColorMode,
@@ -64,6 +69,7 @@ export const ThemeStudioModal: React.FC<ThemeStudioModalProps> = ({ isOpen, onCl
   const generateExportCode = () => {
     return `/* =========================================================
    KALLOS MINIMALIST BLOG THEME SPECIFICATION
+   Owner & Publisher: Glen-Clayton Johnson
    Generated from Kallos Theme Studio
    ========================================================= */
 
@@ -140,22 +146,22 @@ ${
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-sm">
-      <div className="w-full max-w-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/60 backdrop-blur-sm">
+      <div className="w-full max-w-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-xl shadow-2xl overflow-hidden flex flex-col max-h-[92dvh]">
         {/* Modal Header */}
-        <div className="px-6 py-4 border-b border-stone-200 dark:border-stone-800 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-stone-700 dark:text-stone-300" />
-            <h2 className="text-base font-serif font-bold text-stone-900 dark:text-stone-100">
+        <div className="px-4 sm:px-6 py-3.5 sm:py-4 border-b border-stone-200 dark:border-stone-800 flex flex-wrap items-center justify-between gap-2.5">
+          <div className="flex items-center gap-2 min-w-0">
+            <Sparkles className="w-4 h-4 text-stone-700 dark:text-stone-300 shrink-0" />
+            <h2 className="text-sm sm:text-base font-serif font-bold text-stone-900 dark:text-stone-100 truncate">
               Theme & Readability Studio
             </h2>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
             <div className="flex items-center p-0.5 bg-stone-100 dark:bg-stone-800 rounded text-xs font-sans">
               <button
                 onClick={() => setActiveTab('controls')}
-                className={`px-3 py-1 rounded transition-colors ${
+                className={`min-h-[34px] px-3 py-1 rounded transition-colors whitespace-nowrap ${
                   activeTab === 'controls'
                     ? 'bg-white dark:bg-stone-700 font-medium text-stone-900 dark:text-stone-100 shadow-xs'
                     : 'text-stone-500 hover:text-stone-900 dark:hover:text-stone-100'
@@ -165,7 +171,7 @@ ${
               </button>
               <button
                 onClick={() => setActiveTab('code')}
-                className={`px-3 py-1 rounded transition-colors ${
+                className={`min-h-[34px] px-3 py-1 rounded transition-colors whitespace-nowrap ${
                   activeTab === 'code'
                     ? 'bg-white dark:bg-stone-700 font-medium text-stone-900 dark:text-stone-100 shadow-xs'
                     : 'text-stone-500 hover:text-stone-900 dark:hover:text-stone-100'
@@ -177,7 +183,8 @@ ${
 
             <button
               onClick={onClose}
-              className="p-1.5 text-stone-400 hover:text-stone-900 dark:hover:text-stone-100 rounded transition-colors"
+              aria-label="Close theme studio"
+              className="min-h-[38px] min-w-[38px] flex items-center justify-center p-1.5 text-stone-400 hover:text-stone-900 dark:hover:text-stone-100 rounded transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
@@ -185,7 +192,7 @@ ${
         </div>
 
         {/* Modal Body */}
-        <div className="p-6 overflow-y-auto space-y-7 flex-1 font-sans text-xs">
+        <div className="p-4 sm:p-6 overflow-y-auto space-y-6 sm:space-y-7 flex-1 font-sans text-xs">
           {activeTab === 'controls' ? (
             <>
               {/* Color Scheme Palettes */}
@@ -371,17 +378,28 @@ ${
             </>
           ) : (
             <div className="space-y-3">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs text-stone-500 dark:text-stone-400">
                   Ready-to-use CSS tokens for your own blog or static website
                 </span>
-                <button
-                  onClick={handleCopyCode}
-                  className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-stone-900 dark:bg-stone-100 dark:text-stone-900 rounded hover:opacity-90 transition-opacity"
-                >
-                  {copiedCode ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                  <span>{copiedCode ? 'Copied to clipboard' : 'Copy theme code'}</span>
-                </button>
+                <div className="flex items-center gap-2">
+                  {onOpenTemplateExport && (
+                    <button
+                      onClick={onOpenTemplateExport}
+                      className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-stone-300 dark:border-stone-700 text-stone-900 dark:text-stone-100 rounded hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors"
+                    >
+                      <Download className="w-3.5 h-3.5" />
+                      <span>Download HTML Kit</span>
+                    </button>
+                  )}
+                  <button
+                    onClick={handleCopyCode}
+                    className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-stone-900 dark:bg-stone-100 dark:text-stone-900 rounded hover:opacity-90 transition-opacity"
+                  >
+                    {copiedCode ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                    <span>{copiedCode ? 'Copied to clipboard' : 'Copy theme code'}</span>
+                  </button>
+                </div>
               </div>
 
               <div className="rounded-lg overflow-hidden border border-stone-200 dark:border-stone-800 bg-stone-950 text-stone-100 font-mono text-xs">
@@ -394,19 +412,30 @@ ${
         </div>
 
         {/* Modal Footer */}
-        <div className="px-6 py-3 border-t border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-950/50 flex items-center justify-between">
+        <div className="px-4 sm:px-6 py-3 border-t border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-950/50 flex flex-wrap items-center justify-between gap-2">
           <button
             onClick={resetTheme}
-            className="text-xs text-stone-500 hover:text-stone-900 dark:hover:text-stone-100 transition-colors"
+            className="min-h-[38px] text-xs text-stone-500 hover:text-stone-900 dark:hover:text-stone-100 transition-colors"
           >
             Reset to defaults
           </button>
-          <button
-            onClick={onClose}
-            className="px-4 py-1.5 text-xs font-medium text-white bg-stone-900 dark:bg-stone-100 dark:text-stone-900 rounded hover:opacity-90 transition-opacity"
-          >
-            Apply & Close
-          </button>
+          <div className="flex items-center gap-2">
+            {onOpenTemplateExport && (
+              <button
+                onClick={onOpenTemplateExport}
+                className="min-h-[38px] flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium border border-stone-300 dark:border-stone-700 text-stone-800 dark:text-stone-200 rounded hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>Export HTML Theme</span>
+              </button>
+            )}
+            <button
+              onClick={onClose}
+              className="min-h-[38px] px-4 py-1.5 text-xs font-medium text-white bg-stone-900 dark:bg-stone-100 dark:text-stone-900 rounded hover:opacity-90 transition-opacity"
+            >
+              Apply & Close
+            </button>
+          </div>
         </div>
       </div>
     </div>
